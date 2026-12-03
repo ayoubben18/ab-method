@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Run an existing task **autonomously to completion** — `/resume-task` with the `/goal` philosophy. Read the tracker, announce the plan, then execute every remaining mission without prompting: each mission runs in a **subagent** that **updates the tracker itself**; the parent verifies and **commits after every finished mission**. Then it protects what must not break, reviews, opens a pull request and reviews that against the seams and the coding rules.
+Run an existing task **autonomously to completion** — `/resume-task` with the `/goal` philosophy. Read the tracker, announce the plan, then execute every remaining mission without prompting: each mission runs in a **subagent** that **updates the tracker itself**; the parent verifies and **commits after every finished mission**. Then it protects what must not break, reviews, opens a pull request and reviews that against the seams, the coding rules and security.
 
 Use it when the task is well-defined (grilled at creation) and you want to review a PR, not missions. Use `/resume-task` to stay in the loop per mission.
 
@@ -10,7 +10,7 @@ Use it when the task is well-defined (grilled at creation) and you want to revie
 
 `/start-task <task> [inline]`
 
-- **`inline`** — the parent runs every mission itself, in this conversation, with no mission subagents. Parallel groups run one mission after another. Everything else is unchanged: one commit per mission, and the reviewers (`review-implementation`'s critics, `review-pr`'s two reviewers) are still subagents, because a review needs a context that didn't write the code. Use it when you want to watch the work, or the missions share so much context that handing it to subagents costs more than it saves.
+- **`inline`** — the parent runs every mission itself, in this conversation, with no mission subagents. Parallel groups run one mission after another. Everything else is unchanged: one commit per mission, and the reviewers (`review-implementation`'s critics, `review-pr`'s three reviewers) are still subagents, because a review needs a context that didn't write the code. Use it when you want to watch the work, or the missions share so much context that handing it to subagents costs more than it saves.
 
 ## Critical Step
 
@@ -131,7 +131,7 @@ Last, after the review and sync commits (they're part of the diff), invoke the `
 ### 6. Pull Request, then Final Review
 
 1. **Push** the branch and open a **draft** PR (`gh pr create --draft`) against the repo's default branch, unless its conventions name another base. The body is written with the `pr` skill: Summary from `change-map.md` `## Actual`, Evidence from `## Protected` and any `verify: repro` red/green, Merge Danger from the ADRs and seam docs. Follow the repo's PR conventions (template, closing keywords, attribution).
-2. **`review-pr`** (autonomous mode) on the open PR: two reviewers in parallel, each in a fresh subagent — **seams** (every capability a documented seam owns goes through it; the seam docs still match the code) and **rules** (`rules/code.md`, the book's red flags, the repo's standards). It applies safe fixes one at a time with tests green, commits them as `refactor(<task>): PR review fixes`, pushes, and records the rest in `review.md` under `## PR review` and in one PR comment.
+2. **`review-pr`** (autonomous mode) on the open PR: three reviewers in parallel, each in a fresh subagent — **seams** (every capability a documented seam owns goes through it; the seam docs still match the code), **rules** (`rules/code.md`, the book's red flags, the repo's standards) and **security** (each changed file's own diff against the base, read for anything that makes the app less secure). It applies safe fixes one at a time with tests green, commits them as `refactor(<task>): PR review fixes`, pushes, and records the rest in `review.md` under `## PR review` and in one PR comment.
 3. **Mark it ready** (`gh pr ready`). Open `needs-judgment` findings don't block this; they're on the PR for the human reviewer.
 
 A push or PR command that fails (no remote, no `gh` auth) is not a red test: write the `pr` body to `docs/tasks/<task>/pr-body.md`, run `review-pr` in its no-PR mode against the branch, say so in the report, and leave the commits on the branch.
@@ -163,7 +163,7 @@ If a subagent fails, tests stay red, or a merge conflict can't be resolved clean
 - **Every mission in a subagent** (or in the parent with `inline`); the parent verifies and commits per mission / group
 - **Tests after the code** — the protect step writes them through seam interfaces; only `verify: repro` bug fixes are test-first
 - **Focused checks per mission, full suite once** before the protect step
-- **Ends in a reviewed PR** — draft, `review-pr` against seams and rules, then ready
+- **Ends in a reviewed PR** — draft, `review-pr` against seams, rules and security, then ready
 - **A black box is not a blocker** — build the recorded placeholder; report every open UQ
 - **Red stops the run**; **tracker is the single source of truth**
 

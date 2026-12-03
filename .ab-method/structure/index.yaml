@@ -241,9 +241,10 @@ workflow_outputs:
   pr: []   # format-only skill (adapted from mattpocock/skills): the PR body — Summary (change-map
            # `## Actual`), Evidence (`## Protected` red/green), Merge Danger (one-/two-way door +
            # blast radius from ADRs and docs/seams/). Never pushes or opens the PR itself
-  review-pr: docs/tasks/[task-name]/review.md   # final review on the OPEN PR: two read-only reviewers in
-                        # parallel, fresh contexts — seams (docs/seams/ honoured, seam docs match code) and
-                        # rules (rules/code.md + RED-FLAGS.md + repo standards + Fowler smells). Autonomous:
+  review-pr: docs/tasks/[task-name]/review.md   # final review on the OPEN PR: three read-only reviewers in
+                        # parallel, fresh contexts — seams (docs/seams/ honoured, seam docs match code),
+                        # rules (rules/code.md + RED-FLAGS.md + repo standards + Fowler smells) and
+                        # security (each changed file's own diff vs the base; no threat checklist). Autonomous:
                         # safe fixes committed `refactor(<task>): PR review fixes` and pushed; open findings
                         # under `## PR review` in review.md + one PR comment. Interactive: present to pick
   improve-codebase-architecture: []   # OPTIONAL repo-wide review (task-time deepening is create-task's
@@ -375,7 +376,7 @@ relationships:
     lifecycle: "introducing (gate, before code) → migrating (old path + grep named) → settled (grep empty)"
   tasks_end_in_a_reviewed_pr:
     # Autonomous runs finish with a pull request, not just commits: draft PR with the
-    # pr skill body, review-pr's two fresh-context reviewers (seams, rules), safe fixes
+    # pr skill body, review-pr's three fresh-context reviewers (seams, rules, security), safe fixes
     # pushed, the rest commented, then ready. Interactive runs ask before opening one.
     order: "full suite → protect → review-implementation → sync-architecture → change-map actual → draft PR → review-pr → ready"
 

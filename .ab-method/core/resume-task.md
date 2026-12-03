@@ -93,7 +93,7 @@ After the review and any sync (their fixes are part of the diff), invoke `change
 
 ### 11. Pull Request
 
-Ask whether to open one. On yes, follow `start-task.md` § 6: a draft PR with the `pr` skill body, `review-pr` in **interactive** mode (present the seams and rules findings, apply and push what the user approves), then mark it ready.
+Ask whether to open one. On yes, follow `start-task.md` § 6: a draft PR with the `pr` skill body, `review-pr` in **interactive** mode (present the seams, rules and security findings, apply and push what the user approves), then mark it ready.
 
 Then set status to `Completed`.
 

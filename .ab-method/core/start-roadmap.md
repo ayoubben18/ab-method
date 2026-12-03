@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Execute a **roadmap** autonomously to completion — the layer above `/start-task`. Read `roadmap.md`, verify the dependency tree is planned, then run each task in dependency order, each exactly like `/start-task` (missions in subagents, `verify:` tags honoured, a commit per mission, a protect step per task). **Independent tasks can run concurrently.** The roadmap ends in **one** pull request for all of it, reviewed against the seams and the coding rules.
+Execute a **roadmap** autonomously to completion — the layer above `/start-task`. Read `roadmap.md`, verify the dependency tree is planned, then run each task in dependency order, each exactly like `/start-task` (missions in subagents, `verify:` tags honoured, a commit per mission, a protect step per task). **Independent tasks can run concurrently.** The roadmap ends in **one** pull request for all of it, reviewed against the seams, the coding rules and security.
 
 `/start-roadmap` is an **executor**: it never defines or reshapes tasks — that's `/create-roadmap` and `/create-task`.
 
@@ -153,7 +153,7 @@ Blocked: task-d needs task-e planned first → /create-task, then /start-roadmap
 - **Executor, not producer** — never reshapes tasks or the map; reports candidates
 - **An open decision blocks its tasks; fog blocks nothing**
 - **Each task runs by `start-task` rules** — tests after the code (protect step), full suite once per task, review + sync + change map per task
-- **One PR for the roadmap**, reviewed by `review-pr` against the seams and the rules
+- **One PR for the roadmap**, reviewed by `review-pr` against the seams, the rules and security
 - **Drift is collected across the roadmap**
 - **Nested on Claude, flat on Codex**
 - **`roadmap.md` is the single source of truth** — re-runs resume from it

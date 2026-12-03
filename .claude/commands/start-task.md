@@ -18,7 +18,7 @@ Loads and executes the start-task workflow from `.ab-method/core/start-task.md`:
 4. Focused checks after each mission, then a commit (one per mission, one per `[pp-x]` group); the full suite once after the last mission
 5. **Protect**: the tests worth having, through seam interfaces, each proven red → `## Protected`
 6. `review-implementation` (autonomous) → `review.md`; `sync-architecture` edits docs (seam docs included) in place within the `check-docs` budget; `change-map` reports drift
-7. Draft PR with the `pr` skill body → `review-pr` (seams + rules reviewers, safe fixes pushed) → PR marked ready
+7. Draft PR with the `pr` skill body → `review-pr` (seams + rules + security reviewers, safe fixes pushed) → PR marked ready
 8. Deletes the disposable `prototype/` folder; stops loudly on red, never commits broken work
 
 ## `/start-task` vs `/resume-task`

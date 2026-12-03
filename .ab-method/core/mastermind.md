@@ -66,7 +66,7 @@ Common routes:
 | Answer a question that was parked as a black box (`UQ-n`) | `extend-task` (or `extend-goal`) |
 | Stress-test a plan against the domain model (standalone) | `critique-plan` skill |
 | Review a completed diff for architecture / slop / reuse (standalone) | `review-implementation` skill |
-| Review an open PR against the seams and the coding rules | `review-pr` skill |
+| Review an open PR against the seams, the coding rules and security | `review-pr` skill |
 | Write a PR body (Summary, Evidence, Merge Danger) | `pr` skill |
 | Map where a task landed vs where it was planned to land (standalone) | `change-map` skill |
 | Understand the codebase (arch / domain) | `analyze-project` / `analyze-frontend` / `analyze-backend` |
@@ -111,7 +111,7 @@ grounded in the actual files, not from memory:
    bug fixes test-first (`verify: repro`), the rest `verify: build`.
    After coding, the protect step tests what must not break, through the
    seams. `start-task` runs it unattended and ends with a draft PR (`pr`
-   skill), reviewed by `review-pr` against the seams and the coding rules.
+   skill), reviewed by `review-pr` against the seams, the coding rules and security.
    Or `create-goal` for autonomous runs.
 4. **Maintain** — `sync-architecture` edits docs and seam docs in place
    after each task, gated by `check-docs` budgets; `update-architecture` for bigger

@@ -546,8 +546,9 @@ export function Tutorial() {
                       result="A comment repeated the three-month limit instead of naming MAX_PAUSE_MONTHS. Fixed and pushed."
                       fixed
                     />
+                    <Critic name="review-pr · security" result="Nothing to report. Every changed file read; the pause endpoint checks the caller owns the subscription." />
                   </ul>
-                  <Turn who="agent">Both reviewers started from a fresh context. PR #42 is marked ready for review.</Turn>
+                  <Turn who="agent">All three reviewers started from a fresh context. PR #42 is marked ready for review.</Turn>
                   <div className="finish">
                     <p>That&apos;s the whole loop. Run it on your own problem:</p>
                     <code className="inline-cmd">npx ab-method</code>
