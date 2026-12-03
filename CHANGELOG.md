@@ -1,3 +1,9 @@
+## [5.3.0](https://github.com/ayoubben18/ab-method/compare/v5.2.0...v5.3.0) (2026-12-03)
+
+### ✨ Features
+
+* **review-pr:** add a security reviewer ([c2ffab4](https://github.com/ayoubben18/ab-method/commit/c2ffab485af75b33d07ebacfeae908929eff67b0))
+
 ## [5.2.0](https://github.com/ayoubben18/ab-method/compare/v5.1.0...v5.2.0) (2026-11-13)
 
 ### ✨ Features
