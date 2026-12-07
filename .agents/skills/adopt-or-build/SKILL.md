@@ -9,6 +9,8 @@ Every piece of a feature gets one verdict: **adopt** a library or **build** it. 
 
 The repo's own rules win. Read `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, the tech-stack doc and the ADRs for banned or preferred dependencies, licence policy and supported runtimes. An ADR that decided to build something is not reopened unless the user asks. In an AB Method repo, read `.ab-method/structure/index.yaml` first: it says where those docs live.
 
+**Locating `.ab-method/`.** Every `.ab-method/...` path here resolves in the project root first; only if the project has no such file (a plugin install), read the bundled copy at `../../../.ab-method/` relative to this `SKILL.md`. Doc paths stay relative to the project root, and the bundled copy is never written to.
+
 ## When it runs
 
 For any capability, whatever placement you lean towards (reusing an installed library included), when either holds:

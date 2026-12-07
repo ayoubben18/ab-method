@@ -69,7 +69,8 @@ Common routes:
 | Review an open PR against the seams, the coding rules and security | `review-pr` skill |
 | Write a PR body (Summary, Evidence, Merge Danger) | `pr` skill |
 | Map where a task landed vs where it was planned to land (standalone) | `change-map` skill |
-| Understand the codebase (arch / domain) | `analyze-project` / `analyze-frontend` / `analyze-backend` |
+| Understand the codebase (arch / domain / seams) | `analyze-project` / `analyze-frontend` / `analyze-backend` |
+| Enforce the seams in the build (runnable checks in the repo's own lint / tests) | `analyze-project`, option `[6] Seam checks only` |
 | Refresh architecture docs after big changes | `update-architecture` |
 | Deliberate repo-wide architecture review | `improve-codebase-architecture` skill (optional; tasks deepen what they touch) |
 | Explore UI directions before building (disposable HTML variants + picker, never in the codebase) | `prototype-ui` skill |

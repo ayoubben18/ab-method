@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 This skill is the *active* discipline — challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. Merely *reading* `CONTEXT.md` for vocabulary is not this skill; that's a one-line habit any workflow can do. Reach for it when you're changing the model, not just consuming it.
 
+**Locating `.ab-method/`.** Every `.ab-method/...` path here resolves in the project root first; only if the project has no such file (a plugin install), read the bundled copy at `../../../.ab-method/` relative to this `SKILL.md`. Doc paths stay relative to the project root, and the bundled copy is never written to.
+
 Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
 
 Ask the questions one at a time, waiting for feedback on each question before continuing. Asking multiple questions at once is bewildering.

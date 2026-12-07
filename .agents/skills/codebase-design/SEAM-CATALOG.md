@@ -60,7 +60,7 @@ For each entry: what it hides, what callers must never do, how to find it in a c
 ## Applying the catalog
 
 1. For each entry, search the code with its **Find it** hints. Read the repo's own agent docs (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`) too: rules they call invariants are seams.
-2. **Present** → write the seam doc with a **Check** that excludes legitimate **Exceptions**, run it, and set the status from the result using the definitions in `SEAM-FORMAT.md` (empty → `settled`; a few bypasses → `migrating`; most callers bypass it → `introducing`).
+2. **Present** → write the seam doc with a **Check** that excludes legitimate **Exceptions**, run it, and set the status from the result using the definitions in `SEAM-FORMAT.md` (empty → `settled`; a few bypasses → `migrating`; most callers bypass it → `introducing`). When seam checks are enabled, the Check is a runnable check (`SEAM-FORMAT.md` § Runnable checks); the bypasses it finds become its baseline and are reported to the user.
 3. **Absent** → write nothing. When a task later needs it, the seam design gate introduces it.
 4. A project seam that matches no entry gets a seam doc too, if it clears the bar in `SEAM-FORMAT.md`. Most repos have some.
 5. Overlaps: one owner per rule (`SEAM-FORMAT.md`).

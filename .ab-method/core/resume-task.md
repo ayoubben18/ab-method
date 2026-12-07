@@ -66,7 +66,7 @@ Read (paths from `.ab-method/structure/index.yaml`):
 ### 6. Run the Mission
 - Vague one-line description → `grill-with-docs` first
 - `⚠️ UQ-n` → build the **recorded placeholder** behind one named seam marked `TODO(UQ-n)` (`create-task.md` § 10). Never invent the answer or fabricate data around it
-- **`verify: build`** → implement every step, then run typecheck/lint/build and the focused existing tests for the area. No new test. Existing tests and checks follow **Existing tests** and **Checks against the base** in `create-task.md` § 10
+- **`verify: build`** → implement every step, then run typecheck/lint/build, the focused existing tests for the area, and `seam_checks.command` from `index.yaml` when seam checks are enabled. No new test. Existing tests and checks follow **Existing tests** and **Checks against the base** in `create-task.md` § 10
 - **`verify: repro`** → under the loaded `tdd` skill: a test that reproduces the bug and fails for the right reason, then the smallest fix to green
 - **legacy `verify: test (UCn)`** → red → green under `tdd` for that `## Test Plan` use case
 - Apply `.ab-method/rules/code.md` while writing; task-wide cleanup is `review-implementation`'s job

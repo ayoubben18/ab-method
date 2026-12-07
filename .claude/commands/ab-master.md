@@ -40,22 +40,22 @@ Loads and executes the specified workflow from `.ab-method/core/[workflow-name].
 - **create-goal** — Produce a ready-to-run goal prompt for an autonomous `/goal` loop; always grills via `grill-with-docs`, no mission breakdown
 - **extend-goal** — Extend an existing goal, building on what the earlier `/goal` run implemented; always grills via `grill-with-docs`
 - **resume-task** — Continue an existing task from its progress tracker (no mission docs to recover)
-- **start-task** — Run an existing task autonomously to completion: each mission in a subagent (tracker updated per mission), a commit after every green mission
+- **start-task** — Run an existing task autonomously to completion: each mission in a subagent (tracker updated per mission), a commit after every green mission, ending in a reviewed PR
 - **extend-task** — Append new missions to an existing task
 
 ### Analysis
-- **analyze-project** — Full architecture sweep: domain (UBIQ + CONTEXT) + tech-stack + FE/BE pattern topics
+- **analyze-project** — Full architecture sweep: domain (UBIQ + CONTEXT) + tech-stack + FE/BE pattern topics + seams, optionally enforced as runnable seam checks
 - **analyze-frontend** — Frontend pattern topics only
 - **analyze-backend** — Backend pattern topics only
 
 ### Architecture
-- **update-architecture** — Refresh architecture/domain docs after impactful changes, edited in place within budget
+- **update-architecture** — Refresh architecture, seam and domain docs after impactful changes, edited in place within budget
 - **ab-cleanup** — Clean up a repo already using AB Method: compact docs to budget, split pattern files, remove task leftovers, migrate 3.x → 4.0
 
 ## Workflow Details
 
 The AB Method runs in four phases:
-1. **Baseline** — `/analyze-project` produces UBIQ + CONTEXT + `tech-stack.md` + small per-topic pattern docs, all within budget
+1. **Baseline** — `/analyze-project` produces UBIQ + CONTEXT + `tech-stack.md` + small per-topic pattern docs + seam docs, all within budget (plus seam checks, if you opt in)
 2. **Sharpen** — `/domain-model` (skill) grills the language and captures ADRs
 3. **Build** — `/create-task` always grills, deepens what it touches, places the work, designs new seams, prototypes new UI, and writes composed missions; the protect step adds the few tests worth having once the code exists. No mission docs.
 4. **Maintain** — docs are edited in place within `check-docs` budgets; `/update-architecture` refreshes them, `/ab-cleanup` compacts a repo whose docs already grew
@@ -67,7 +67,7 @@ The AB Method runs in four phases:
 # Always grills, then plans and runs the missions
 
 /ab-master analyze-project
-# Full architecture sweep, 4 agents in parallel
+# Full architecture sweep, 5 agents in parallel
 
 /ab-master resume-task
 # Continues from the progress tracker

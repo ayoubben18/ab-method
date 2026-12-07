@@ -15,11 +15,16 @@ format and lifecycle in its `SEAM-FORMAT.md`. Speak the domain in `CONTEXT.md` t
   describes the old ones: a file moved or added, an entry point renamed, an error mode changed, a second
   adapter added.
 - **Wrong status.** Per the lifecycle in `SEAM-FORMAT.md`:
-  - Run the seam's **Check** (Exceptions excluded) and compare the result with the status it implies.
+  - Run the seam's **Check** (Exceptions excluded) and compare the result with the status it implies. With
+    `seam_checks.enabled` in `index.yaml`, run `seam_checks.command` instead (it fails on any new bypass) and read the status from the check's baseline
+    (`SEAM-FORMAT.md` § Runnable checks).
   - The diff added a new bypass (Check lists a file the diff touched) → a bypass finding, whatever the status.
   - A bypass the diff added that is legitimate → it belongs under **Exceptions**, with its reason, and the
     Check must exclude it.
   - No Check line and a mechanical one is possible → add it.
+  - With seam checks enabled: the diff **widened a check's baseline** → a bypass finding (a legitimate one
+    belongs under Exceptions); it **added an Exception** with no reason in the seam doc → a finding. A seam doc the diff added or whose **Callers never** changed, with no
+    runnable check (`SEAM-FORMAT.md` § Runnable checks) when a mechanical one is possible → add one.
 - **Seam-worthy module with no doc.** The diff introduced a module that clears the bar in
   `SEAM-FORMAT.md` (several callers cross it, going around it is a bug, the code alone doesn't say so)
   and `docs/seams/` doesn't record it.
@@ -37,10 +42,11 @@ format and lifecycle in its `SEAM-FORMAT.md`. Speak the domain in `CONTEXT.md` t
 ## Classifying
 
 - **`safe-fix`** — a seam doc edit that makes it match the code (files, interface line, adapters, status
-  set from its Check, a missing Check or Exception), or rerouting a single bypass through the seam's existing interface with tests green.
+  set from its Check, a missing Check or Exception), removing a stale baseline entry from a seam check, or
+  rerouting a single bypass through the seam's existing interface with tests green.
   Doc edits follow `.ab-method/rules/docs.md` and must pass `check-docs`.
 - **`needs-judgment`** — a bypass whose fix needs the seam's interface to change, a missing seam doc for
-  a new seam, an interface reshaped without design.
+  a new seam, an interface reshaped without design, a missing runnable seam check.
 
 For each finding return Where, What, Cost (change amplification / cognitive load / unknown unknowns),
 Fix, Class. If there is nothing to report, return exactly:

@@ -48,6 +48,23 @@ function ensureDir(p) {
   if (!fs.existsSync(p)) fs.mkdirSync(p, { recursive: true });
 }
 
+// The `seam_checks:` block of an index.yaml: the line and its indented body.
+const SEAM_CHECKS_BLOCK = /^seam_checks:[^\n]*\n(?:[ \t]+[^\n]*\n)*/m;
+
+// A reinstall overwrites index.yaml, but the seam_checks switch is the user's
+// choice and their lint / tests already enforce it, so carry it over.
+function readSeamChecks(indexPath) {
+  if (!fs.existsSync(indexPath)) return null;
+  const match = fs.readFileSync(indexPath, 'utf8').match(SEAM_CHECKS_BLOCK);
+  return match ? match[0] : null;
+}
+
+function restoreSeamChecks(indexPath, block) {
+  if (!block || !fs.existsSync(indexPath)) return;
+  const text = fs.readFileSync(indexPath, 'utf8');
+  if (SEAM_CHECKS_BLOCK.test(text)) fs.writeFileSync(indexPath, text.replace(SEAM_CHECKS_BLOCK, () => block));
+}
+
 async function detectTargets(targetDir) {
   const hasClaude = fs.existsSync(path.join(targetDir, '.claude'));
   const hasAgents = fs.existsSync(path.join(targetDir, '.agents'));
@@ -131,7 +148,10 @@ async function install() {
 
     // 1. .ab-method/ — always installed
     if (fs.existsSync(abMethodSource)) {
+      const indexPath = path.join(targetDir, '.ab-method', 'structure', 'index.yaml');
+      const seamChecks = readSeamChecks(indexPath);
       copyRecursiveSync(abMethodSource, path.join(targetDir, '.ab-method'));
+      restoreSeamChecks(indexPath, seamChecks);
       log('✅ .ab-method/ installed', COLORS.green);
     }
 

@@ -22,6 +22,15 @@ doc_budgets:
     "docs/seams/*.md": 400       # one seam per file (codebase-design SEAM-FORMAT.md)
     "docs/adr/*.md": 1000
 
+# Seam checks: OPT-IN, the user's choice (analyze-project asks while false and records a yes).
+# false → each seam doc's **Check** is a command an agent runs by hand (a grep, a lint rule).
+# true  → each seam's Check is runnable code in the repo's own language and tooling
+#         that fails its lint or tests on a bypass (codebase-design SEAM-FORMAT.md
+#         § Runnable checks).
+seam_checks:
+  enabled: false
+  command: ""   # the one command that runs every seam check; filled in when enabled
+
 project_structure:
   # Root-level domain documentation (per domain-model + ubiquitous-language skills)
   root:
@@ -49,7 +58,9 @@ project_structure:
       # an ADR says WHY and is frozen). index.md + one file per seam, named by
       # slug. Format: SEAM-FORMAT.md in the codebase-design skill; defaults:
       # SEAM-CATALOG.md (seven seams from A Philosophy of Software Design).
-      # Status per seam: introducing → migrating → settled. Written by
+      # Status per seam: introducing → migrating → settled. When
+      # seam_checks.enabled, each seam's Check is a runnable check in the
+      # repo's toolchain, not a grep. Written by
       # analyze-project (catalog applied), create-task's seam design gate
       # (status introducing, before any code), sync-architecture and
       # update-architecture. Read before placement by every task workflow and
@@ -170,6 +181,9 @@ workflow_outputs:
     - docs/architecture/frontend/
     - docs/architecture/backend/
     - docs/seams/          # seam mapper applies codebase-design's SEAM-CATALOG.md
+    - seam checks          # only when seam_checks.enabled (asked here): runnable checks in the repo's
+                           # toolchain, wired into its lint / test command; records
+                           # seam_checks.enabled + command in this file and reports current bypasses
   analyze-frontend: docs/architecture/frontend/   # index.md + topic files, within budget
   analyze-backend: docs/architecture/backend/     # index.md + topic files, within budget
   domain-model:
@@ -179,11 +193,12 @@ workflow_outputs:
   update-architecture:   # heavy human-invoked refresh after impactful changes; the manual
     - docs/architecture/tech-stack.md        # counterpart of sync-architecture's routing table
     - docs/architecture/frontend/            # (2a Entry Points / 2b patterns / 2c stack+deps /
-    - docs/architecture/backend/             # 2d domain / 2e ADRs), edits in place, then runs
-    - UBIQUITOUS_LANGUAGE.md                 # improve-codebase-architecture scoped to the change
+    - docs/architecture/backend/             # 2d domain / 2e ADRs / 2f seams), edits in place; deepening
+    - UBIQUITOUS_LANGUAGE.md                 # is left to the next task's planning scan
     - CONTEXT.md
     - docs/adr/
     - docs/seams/                            # step 2f: new / changed / removed seams, status moves
+    - seam checks                            # 2f, only when seam_checks.enabled: added / changed / removed with their seam
   tdd: docs/tasks/[task-name]/progress-tracker.md   # PROTECT.md is the protect step, run after every task's
                         # last mission: decides what must not break from the diff + seam docs, writes those
                         # tests through seam interfaces, proves each red by breaking the behaviour, records
@@ -230,14 +245,17 @@ workflow_outputs:
     - UBIQUITOUS_LANGUAGE.md                 # safe-edits that pass check-docs (commit `docs(<task>): sync architecture docs`), defers
     - CONTEXT.md                             # prose deprecation / domain reshapes / ADRs to /domain-model +
                                              # /update-architecture. Interactive: presents deltas. Runs after
-                                             # review-implementation in create-task / start-task / start-roadmap
+                                             # review-implementation in create-task / resume-task / start-task /
+                                             # start-roadmap
+  write-a-skill: []   # writes a new skill's files where the user asks; touches no AB Method doc
   codebase-design: []   # read-only reference skill; writes nothing. Single source of the architecture
                         # vocabulary (module / interface / depth / seam / adapter / leverage / locality),
                         # grounded in A Philosophy of Software Design: SEAM-FORMAT.md (the docs/seams/
                         # format), SEAM-CATALOG.md (seven default seams), RED-FLAGS.md (the book's red flags
                         # + three complexity symptoms), DEEPENING.md, DESIGN-IT-TWICE.md. Consumed by
-                        # create-task's deepening scan + seam design gate, review-implementation,
-                        # review-pr, improve-codebase-architecture and tdd — they reference it, never restate it
+                        # analyze-project, create-task's deepening scan + seam design gate, sync-architecture,
+                        # update-architecture, review-implementation, review-pr, improve-codebase-architecture
+                        # and tdd — they reference it, never restate it
   pr: []   # format-only skill (adapted from mattpocock/skills): the PR body — Summary (change-map
            # `## Actual`), Evidence (`## Protected` red/green), Merge Danger (one-/two-way door +
            # blast radius from ADRs and docs/seams/). Never pushes or opens the PR itself
@@ -271,6 +289,9 @@ workflow_outputs:
     - docs/tasks/[task-name]/progress-tracker.md
     - docs/tasks/[task-name]/unresolved-questions.md   # only if an open question is answered at resume
     - docs/tasks/[task-name]/change-map.md   # change-map ACTUAL pass when the last mission closes the task
+    - docs/architecture/*   # interactive sync-architecture pass when the last mission closes the task
+    - docs/seams/           # same pass: seam files, interface, status moves
+    - docs/tasks/[task-name]/pr-body.md   # only when the PR can't be opened (no remote / no gh auth)
   handoff: docs/handoffs/[slug].md   # `handoff` skill; falls back to OS temp dir outside an AB Method project
   create-goal:
     - docs/goals/[goal-name]/goal.md
@@ -287,12 +308,15 @@ workflow_outputs:
     - docs/tasks/[task-name]/review.md   # post-impl review-implementation pass after the last mission: safe fixes applied, open findings recorded
     - docs/tasks/[task-name]/change-map.md   # post-impl change-map ACTUAL pass (Step 5d, after the reviewers): appends `## Actual` + `## Drift`, committed as docs(<task>): change map
     - docs/architecture/*   # post-impl sync-architecture pass (Step 5c): in-place doc safe-edits, gated by check-docs, committed as docs(<task>): sync architecture docs
+    - docs/seams/           # same sync-architecture pass: seam files, interface, status moves
+    - docs/tasks/[task-name]/pr-body.md   # only when the PR can't be opened (no remote / no gh auth)
   start-roadmap:
     - docs/roadmaps/[roadmap-name]/roadmap.md   # statuses updated as tasks run; verifies plans exist before executing
     - docs/tasks/[task-name]/progress-tracker.md   # each task executes like start-task (subagent per mission, commit per green mission)
     - docs/tasks/[task-name]/review.md   # each task's post-impl review (inherited from start-task rules)
     - docs/tasks/[task-name]/change-map.md   # each task's post-impl change-map ACTUAL pass (inherited from start-task rules)
     - docs/architecture/*   # each task's post-impl sync-architecture pass (inherited from start-task rules)
+    - docs/seams/           # same sync-architecture pass
     - "pull request"        # ONE for the whole roadmap at the end (pr + review-pr); tasks skip start-task § 6
 
 # How the workflows and their artifacts reference each other. Any workflow
@@ -345,14 +369,14 @@ relationships:
   sync_architecture_is_the_auto_detector:
     # sync-architecture is the automated detection half of /update-architecture.
     # It runs post-implementation (right after review-implementation) in create-task /
-    # start-task / start-roadmap, so architecture docs stay live without anyone
+    # resume-task / start-task / start-roadmap, so architecture docs stay live without anyone
     # remembering to run /update-architecture by hand. It edits IN PLACE (merge or
     # replace the closest entry, never append) and must leave check-docs green;
     # anything that reshapes the domain, is ADR-worthy, or can't fit the budget is deferred.
     runs_after: "review-implementation, on the same task diff (post-impl phase)"
-    applies: "in-place safe-edits to docs/architecture/* + UBIQUITOUS_LANGUAGE.md/CONTEXT.md that pass check-docs (autonomous) or presents them (interactive)"
-    defers_to: "/update-architecture (prose deprecation + improve-codebase-architecture deepening loop) and /domain-model (ADRs, new bounded contexts)"
-    reuses: "/update-architecture routing table (2a endpoints, 2b patterns, 2c stack/deps, 2d domain, 2e ADR)"
+    applies: "in-place safe-edits to docs/architecture/* + docs/seams/ + UBIQUITOUS_LANGUAGE.md/CONTEXT.md that pass check-docs (autonomous) or presents them (interactive)"
+    defers_to: "/update-architecture (prose deprecation, larger reshapes) and /domain-model (ADRs, new bounded contexts)"
+    reuses: "/update-architecture routing table (2a endpoints, 2b patterns, 2c stack/deps, 2d domain, 2e ADR, 2f seams)"
   change_map_brackets_the_task:
     # change-map is the only skill that runs on BOTH sides of the implementation,
     # and the two halves are one artifact: docs/tasks/<slug>/change-map.md.
@@ -373,7 +397,8 @@ relationships:
     # a capability a seam owns goes through it. The docs evolve with the code.
     written_by: "analyze-project (catalog), create-task / extend-task seam design gate (introducing), sync-architecture + update-architecture (files, interface, status)"
     checked_by: "critique-plan (plan bypasses a seam), review-pr seams reviewer (diff bypasses a seam; doc drifted from code)"
-    lifecycle: "introducing (gate, before code) → migrating (old path + grep named) → settled (grep empty)"
+    lifecycle: "introducing (gate, before code) → migrating (Check lists the old callers) → settled (Check empty, Exceptions only)"
+    runnable_checks: "opt-in via seam_checks.enabled: each Check becomes code in the repo's own toolchain that fails its lint or tests on a bypass (SEAM-FORMAT.md § Runnable checks); seam_checks.command runs them all and replaces the grep wherever a workflow runs a Check"
   tasks_end_in_a_reviewed_pr:
     # Autonomous runs finish with a pull request, not just commits: draft PR with the
     # pr skill body, review-pr's three fresh-context reviewers (seams, rules, security), safe fixes

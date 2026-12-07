@@ -1,7 +1,7 @@
 # Update Architecture
 
 ## Description
-Update and maintain architecture documentation to keep technical documentation current with project changes.
+After impactful changes have shipped, bring the architecture, seam and domain docs back in line with the code (and the seam checks, when enabled).
 
 ## Usage
 ```
@@ -13,26 +13,18 @@ Loads and executes the update-architecture workflow from `.ab-method/core/update
 
 This workflow will:
 1. Identify what shipped (from the latest `progress-tracker.md` summaries, `git diff`, or user description)
-2. Refresh the architecture docs that the change touches:
+2. Refresh the docs the change touches:
    - **APIs/endpoints** in `tech-stack.md` (Entry Points) — checked every run, even if the user didn't mention APIs
    - Patterns in the topic files under `docs/architecture/frontend/` / `backend/`
    - Stack / external services / constraints / testing in `tech-stack.md`
    - Domain terms in `UBIQUITOUS_LANGUAGE.md` / `CONTEXT.md`
-3. **Invoke the `improve-codebase-architecture` skill** scoped to the changed files — surfaces deepening opportunities the change just created or revealed, drops into a grilling loop on the candidate the user picks
-4. Defer hard-to-reverse / domain-reshape decisions to `/domain-model` (which captures ADRs properly)
+   - Seams in `docs/seams/`: new, changed or removed seams and status moves, plus their runnable checks when `seam_checks.enabled`
+3. Defer hard-to-reverse / domain-reshape decisions to `/domain-model` (which captures ADRs properly)
 
 ## Workflow Details
 - **Always checks APIs** — Entry Points drift is the most common stale-doc issue
-- **Always runs `improve-codebase-architecture`** scoped to the change — docs catch the *what*; the skill catches *the architectural debt the change just introduced*
+- **No deepening here** — the next task touching these modules deepens them in its planning scan; `/improve-codebase-architecture` stays available for a deliberate repo-wide review
 - **Edits in place** — merges into or replaces the closest entry and deletes what is no longer true (`.ab-method/rules/docs.md`); finishes only when `check-docs` passes
-
-## Examples
-```
-/update-architecture
-# Reviews and updates architecture documentation
-# Ensures technical docs reflect current project state
-# Maintains consistency for accurate task planning
-```
 
 ## Alternative Usage
 You can also use the traditional AB Method master controller:

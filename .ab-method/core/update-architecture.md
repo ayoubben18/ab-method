@@ -1,7 +1,7 @@
 # Update Architecture Workflow
 
 ## Purpose
-After impactful changes have shipped, bring the architecture, seam and domain docs back in line with the code. Deepening is not done here: it happens in the next task's planning scan (`create-task` § 3).
+After impactful changes have shipped, bring the architecture, seam and domain docs back in line with the code, and the seam checks too when they are enabled. Deepening is not done here: it happens in the next task's planning scan (`create-task` § 3).
 
 ## Critical Step
 **ALWAYS check `.ab-method/structure/index.yaml` FIRST** for doc paths and `doc_budgets`. Follow `.ab-method/rules/communication.md` with the user; every doc edit follows `.ab-method/rules/docs.md`.
@@ -44,6 +44,7 @@ Format, bar and status lifecycle: the `codebase-design` skill's `SEAM-FORMAT.md`
 - New module that clears the bar → its `<slug>.md` plus one line in `index.md`.
 - Changed interface, files or adapters → edit that seam doc in place.
 - Status: set from the seam's **Check** using the lifecycle in `SEAM-FORMAT.md` (never moved without running it). A legitimate bypass goes under **Exceptions**.
+- Seam checks enabled (`seam_checks` in `index.yaml`): a new or changed seam gets its runnable check per `SEAM-FORMAT.md` § Runnable checks, a removed seam loses its check, and `seam_checks.command` must pass.
 - Seam removed → delete its doc and its index line.
 - A pattern topic that restates a seam → replace the text with a one-line link to the seam doc.
 

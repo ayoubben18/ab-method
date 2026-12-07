@@ -1,7 +1,7 @@
 # Analyze Project Workflow
 
 ## Purpose
-Entry point that deploys 5 subagents in parallel to produce a small architecture baseline: domain language, tech stack, frontend/backend patterns split by topic, and the app's seams.
+Entry point that deploys 5 subagents in parallel to produce a small architecture baseline: domain language, tech stack, frontend/backend patterns split by topic, and the app's seams — optionally enforced by runnable seam checks in the repo's own toolchain.
 
 ## Important
 **ALWAYS check `.ab-method/structure/index.yaml` first** for output paths and `doc_budgets` — both are user-configurable. Follow `.ab-method/rules/communication.md` with the user; every doc written here follows `.ab-method/rules/docs.md`.
@@ -27,9 +27,21 @@ Choose:
 - [3] Backend only    (Backend Patterns + Domain Extractor + Seam Mapper)
 - [4] Domain only     (Domain Extractor)
 - [5] Seams only      (Seam Mapper — for a repo that already has its domain and architecture docs)
+- [6] Seam checks only (turn the existing docs/seams/ into runnable checks; needs seam docs)
 ```
 
-Run it on its own branch (or commit it separately before any feature work): a baseline is docs-only, and mixing it into a feature branch buries the feature in its PR.
+**Seam checks** — when the run includes the Seam Mapper (options 1, 2, 3, 5) and `seam_checks.enabled` in `index.yaml` is `false`, ask in the same prompt (a no is asked again on the next run, so the user can change their mind):
+
+```
+Seam checks (optional): turn each seam's Check into a runnable check in your
+repo's own toolchain (a lint rule or architecture test) that fails the build when
+code goes around a seam, run with your lint / typecheck / tests on every commit.
+Enable? [y/N]
+```
+
+Record a yes as `seam_checks.enabled: true` in the project's `.ab-method/structure/index.yaml`; it is not asked again. On a plugin install with no project copy, create it from the bundled `index.yaml` first; never write into the bundled copy. Option 6 sets it to `true` too. A no leaves it `false`, and seam docs keep a command run by hand as their **Check**.
+
+Run it on its own branch (or commit it separately before any feature work): a baseline is docs plus, when enabled, the seam checks, and mixing it into a feature branch buries the feature in its PR.
 
 If legacy `docs/architecture/frontend-patterns.md` / `backend-patterns.md` exist, say so: the pattern agents will migrate them into the split layout (keeping only what is still true), and `/ab-cleanup` is the fuller cleanup for an existing AB Method repo.
 
@@ -102,13 +114,21 @@ Deploy 5 Task calls in a single message:
        never its callers. Name seams with CONTEXT.md terms when
        they exist. No seam found → write nothing and say so.
        Scope to the chosen layers (Frontend only → frontend seams).
+       [Only when seam_checks.enabled — append:]
+       Seam checks are enabled. For every seam with a mechanical
+       Check, write it as a runnable check per SEAM-FORMAT.md
+       § Runnable checks, in the repo's own language and tooling.
+       Set seam_checks.command in .ab-method/structure/index.yaml
+       and run it. Return, per seam: the check's location and the
+       bypasses in its baseline (path + line).
 ```
 
-#### Options 2–4
+#### Options 2–6
 - Frontend only: Domain Extractor + Frontend Patterns + Seam Mapper (frontend seams).
 - Backend only: Domain Extractor + Backend Patterns + Seam Mapper (backend seams).
 - Domain only: Domain Extractor.
 - Seams only: Seam Mapper, all layers.
+- Seam checks only: one general-purpose agent with the seam-check brief above, on the seam docs already in `docs/seams/` (no seam docs → say so and suggest option 5). It writes no new seam doc; a seam whose doc has no Check stays unchecked and is listed in the report.
 
 ### 3. Gate
 Run the budget check and compact any failing file **this run wrote** under `.ab-method/rules/docs.md` until it passes:
@@ -119,8 +139,21 @@ node .ab-method/scripts/check-docs.js   # plugin installs: npx ab-method check-d
 
 Failures in files this run didn't write are pre-existing: list them in the report and point at `/ab-cleanup`; don't fix them here.
 
+When seam checks are enabled, also run `seam_checks.command` from `index.yaml`. It must pass: every bypass that exists today is in a check's baseline. A failure means a check is wired wrong; fix the check, never the code it flags.
+
 ### 4. Report
-List the files produced with their word counts, then:
+List the files produced with their word counts.
+
+When seam checks are enabled, show the seams as they stand today, broken ones first, so the user sees what already goes around a seam:
+
+```
+Seam checks (npm run lint)
+- Configuration · migrating — 3 bypasses: src/jobs/sync.ts:12, src/api/upload.ts:8, src/lib/mail.ts:4
+- Data fetching · settled — no bypass
+- Domain core — no mechanical check (reviewers check by reading)
+```
+
+Each bypass is a migration a task can finish; the check now keeps new ones out. Then:
 ```
 Architecture baseline ready. Next:
 - /domain-model to grill UBIQUITOUS_LANGUAGE.md + CONTEXT.md into shape;
@@ -134,3 +167,4 @@ Architecture baseline ready. Next:
 - `UBIQUITOUS_LANGUAGE.md` and `CONTEXT.md` keep the formats their skills define (`ubiquitous-language`, `domain-model`'s `CONTEXT-FORMAT.md`).
 - ADRs (`docs/adr/`) are not created here — `/domain-model` creates them lazily.
 - `docs/seams/` keeps the format in the `codebase-design` skill's `SEAM-FORMAT.md`. A catalog seam absent from the code is not written; the seam design gate in `/create-task` introduces it when a task needs it.
+- Seam checks are opt-in and the user's call (`seam_checks` in `index.yaml`); `SEAM-FORMAT.md` § Runnable checks says what they must do. They are the only code this workflow writes.

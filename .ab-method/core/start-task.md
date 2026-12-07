@@ -83,7 +83,7 @@ Spawn **one subagent**. Its prompt includes:
 
 - The mission objective and every step under it, its `verify:` tag, and the relevant Constraints / Notes and `## Placement` lines
 - `.ab-method/rules/code.md` — applied while writing, not left for review — and the seam docs the mission touches: a capability a seam owns goes through it
-- **`verify: build`** → no new test (the protect step decides those): implement every step, then run typecheck/lint/build and the focused existing tests for the touched area; report what ran. Existing tests and checks follow **Existing tests** and **Checks against the base** in `create-task.md` § 10 (edits to existing tests listed in the summary; failures already red on the base don't count)
+- **`verify: build`** → no new test (the protect step decides those): implement every step, then run typecheck/lint/build, the focused existing tests for the touched area, and `seam_checks.command` from `index.yaml` when seam checks are enabled; report what ran. Existing tests and checks follow **Existing tests** and **Checks against the base** in `create-task.md` § 10 (edits to existing tests listed in the summary; failures already red on the base don't count)
 - **`verify: repro`** → follow the `tdd` skill test-first: a test that reproduces the bug and fails for the right reason, then the smallest fix to green; red/green evidence in the summary
 - **legacy `verify: test (UCn)`** → the `tdd` discipline for that `## Test Plan` use case
 - UI missions with a `## UI Spec`: build to the spec and the reference HTML in `prototype/`
@@ -98,7 +98,7 @@ Follow **Parallel group execution** in `create-task.md` § 10 (one subagent per 
 
 #### After each mission (or group) — verify, then commit
 
-1. **Verify** at the parent level: the focused tests for what the mission touched, plus typecheck/build, compared against the base branch (only new failures count). The full suite runs once, in Step 5a. For a group this is also the merge check.
+1. **Verify** at the parent level: the focused tests for what the mission touched, plus typecheck/build and `seam_checks.command` when seam checks are enabled, compared against the base branch (only new failures count). The full suite runs once, in Step 5a. For a group this is also the merge check.
 2. **Red stops the run**: fix forward in the parent; if it won't go green, stop — don't commit, don't start the next mission (§ 8).
 3. **Commit** the mission plus tracker update in the repo's convention, typed by the mission's kind: `refactor(<task>): mission 1 — <description>` for a deepening or extraction, `fix(<task>)` for `verify: repro`, `feat(<task>)` for a feature, e.g. `feat(<task>): missions 4-5 [pp-1] — <description>`. One commit per mission, one per group.
 

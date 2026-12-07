@@ -1,6 +1,6 @@
 ---
 name: ab-analyze-project
-description: Analyze a project's architecture end to end — extract domain language, map the tech stack, document frontend and backend patterns. Use when onboarding a new codebase or refreshing the architecture baseline.
+description: Analyze a project's architecture end to end — extract domain language, map the tech stack, document frontend and backend patterns, map the app's seams, and optionally turn them into runnable checks in the repo's own lint or tests. Use when onboarding a new codebase, refreshing the architecture baseline, or enforcing seams in the build.
 ---
 
 This skill runs the AB Method **analyze-project** workflow.

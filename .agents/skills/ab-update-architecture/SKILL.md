@@ -1,6 +1,6 @@
 ---
 name: ab-update-architecture
-description: Refresh architecture and domain documentation after impactful changes. Use when code has drifted from the documented architecture.
+description: Refresh architecture, seam and domain documentation (and runnable seam checks, when enabled) after impactful changes. Use when code has drifted from the documented architecture.
 ---
 
 This skill runs the AB Method **update-architecture** workflow.

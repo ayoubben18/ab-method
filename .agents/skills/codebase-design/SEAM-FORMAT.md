@@ -47,7 +47,7 @@ Most modules never get one; an app usually has a handful to a dozen or so. `SEAM
 - **Files** — the seam's own files, one line each. Never its callers; `grep` finds those.
 - **Adapters** — only when more than one exists (production + test counts).
 - **Callers never** — the bypass that would be a bug. This is the line reviewers check.
-- **Check** — the command that lists bypasses: a grep, a lint rule, a CI script. It must exclude the Exceptions, so an empty result means no bypass. Omit it only when no mechanical check is possible (say so; reviewers check by reading).
+- **Check** — what lists bypasses: a grep, a lint rule, a CI script. It must exclude the Exceptions, so an empty result means no bypass. Omit it only when no mechanical check is possible (say so; reviewers check by reading). With seam checks enabled it is a runnable check (below).
 - **Exceptions** — callers allowed to go around the seam, each with its reason. Only when there are any.
 - **Status** — see below.
 - **Decision** — only when an ADR exists.
@@ -62,6 +62,19 @@ One definition, used by every workflow that writes or checks a status:
 - **`settled`** — **Check** comes back empty (Exceptions excluded), or nothing can bypass the seam by construction.
 
 `sync-architecture` moves the status from the diff by running **Check**: `introducing` → `migrating` once most callers go through the seam, → `settled` once Check is empty. A status is never moved without running Check.
+
+## Runnable checks
+
+Opt-in: `seam_checks.enabled` in `.ab-method/structure/index.yaml` (project root first; plugin installs read the bundled copy at `../../../.ab-method/` relative to this file). `analyze-project` asks while it is `false`.
+
+When enabled, a seam's **Check** is code, not a command run by hand: written in the repo's own language and tooling, wired into the lint or test command the repo already runs, failing the build when a caller goes around the seam.
+
+- It excludes the Exceptions, and its failure message names the seam doc.
+- Callers that bypass the seam today sit in a line-level **baseline** inside the check, so it passes now and fails on any new bypass. The baseline only shrinks: the change that migrates a caller removes its entry, and a stale entry fails the check.
+- It is proven red once: a scratch bypass fails it, then is reverted.
+- The **Check** line names the check and the command that runs it.
+- `seam_checks.command` runs every check; workflows run it wherever they would run a seam's Check. The status is read from the baseline: most callers → `introducing`, some → `migrating`, none → `settled`.
+- A seam with no mechanical shape (most domain cores) gets no check.
 
 ## Index
 

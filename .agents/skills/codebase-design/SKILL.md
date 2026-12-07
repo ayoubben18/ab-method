@@ -13,7 +13,7 @@ It follows John Ousterhout's *A Philosophy of Software Design*: complexity is th
 
 | File | Holds |
 |---|---|
-| [SEAM-FORMAT.md](SEAM-FORMAT.md) | the `docs/seams/` doc: template, the bar, the status lifecycle |
+| [SEAM-FORMAT.md](SEAM-FORMAT.md) | the `docs/seams/` doc: template, the bar, the status lifecycle, runnable checks (opt-in) |
 | [SEAM-CATALOG.md](SEAM-CATALOG.md) | the seven default seams most apps have, each from the book |
 | [RED-FLAGS.md](RED-FLAGS.md) | the book's red flags and the three symptoms every finding names |
 | [DEEPENING.md](DEEPENING.md) | deepening a cluster given its dependencies |

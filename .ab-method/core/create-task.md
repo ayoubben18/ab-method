@@ -125,6 +125,8 @@ Runs when a placement is **introduce**, or when the task changes a documented se
 
    A migration that can't finish in this task leaves the seam `migrating`, its **Check** listing what's left. A later task finishes it.
 
+   **Seam checks enabled** (`seam_checks.enabled` in `index.yaml`): the **build** mission also writes the seam's runnable check (`SEAM-FORMAT.md` § Runnable checks, in `codebase-design`), with every caller not yet migrated in its baseline, and points the seam doc's **Check** line at it. Each **migrate** mission removes its callers from the baseline; after **delete** the baseline is empty (Exceptions stay excluded, never baselined). A seam with no mechanical shape gets no check.
+
 ### 4. UI prototype gate
 
 If the task adds **new UI** (a new page, component or flow), invoke the `prototype-ui` skill now, before writing missions. It builds disposable HTML variants in `docs/tasks/<task>/prototype/`, the user picks one, and the skill writes the tracker's `## UI Spec`. Missions implement that spec.
@@ -135,7 +137,7 @@ Skip it for tweaks to existing UI, backend-only tasks, or when the user supplied
 
 No test plan up front. The design is settled first; tests are chosen once the code exists, by the **protect step** (§ 11), which reads the diff and the seam docs and protects only what must not break.
 
-- **Feature and refactor missions** are `verify: build`: typecheck, lint, build and the existing tests.
+- **Feature and refactor missions** are `verify: build`: typecheck, lint, build and the existing tests, plus `seam_checks.command` when seam checks are enabled.
 - **Bug fixes** are `verify: repro`: a failing test that reproduces the bug comes first, then the fix (the `tdd` skill). A failing test before the fix is the only proof it's fixed.
 
 ### 6. Write the task
@@ -228,7 +230,7 @@ Walk the missions top to bottom; set status `In dev`. A `[pp-x]` mission starts 
 **`verify: build` missions**:
 1. Load the domain docs, tech-stack (typecheck/lint/build commands), the pattern topics and seam docs this mission touches, relevant ADRs, and prior Mission Summaries.
 2. Implement every step under `rules/code.md`. No new test (the protect step decides those).
-3. Run typecheck, lint, build and the existing tests closest to the change.
+3. Run typecheck, lint, build and the existing tests closest to the change, and `seam_checks.command` when seam checks are enabled. A failing seam check is either a new bypass (route the code through the seam, never widen the baseline) or a stale baseline entry the mission's migration left behind (remove it).
 
 **`verify: repro` missions** (bug fixes):
 1. Invoke `Skill("tdd")` before anything else.

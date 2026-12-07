@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Extract and formalize domain terminology from the current conversation into a consistent glossary, saved to a local file.
 
+**Locating `.ab-method/`.** Every `.ab-method/...` path here resolves in the project root first; only if the project has no such file (a plugin install), read the bundled copy at `../../../.ab-method/` relative to this `SKILL.md`. Doc paths stay relative to the project root, and the bundled copy is never written to.
+
 ## Process
 
 1. **Scan the conversation** for domain-relevant nouns, verbs, and concepts

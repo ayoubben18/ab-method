@@ -50,8 +50,8 @@ Its brief — detect only what the docs don't already capture, routed with `/upd
 | New domain term, or a term whose meaning shifted | `UBIQUITOUS_LANGUAGE.md` (+ `CONTEXT.md` if meaning shifted) (2d) |
 | A hard-to-reverse, surprising, trade-off-carrying **decision** | ADR candidate (2e) — never written inline; defer to `/domain-model` |
 | A seam doc's **files, interface or adapters** changed | that `docs/seams/<slug>.md` (2f) |
-| A seam's **status** moved (format: `codebase-design`'s `SEAM-FORMAT.md`) | that seam doc's **Status** line (2f): set from the seam's **Check** per the lifecycle there (`introducing` → `migrating` once most callers go through it → `settled` once Check is empty) |
-| A **new module that clears the seam bar** | a new `docs/seams/<slug>.md` + its `index.md` line (2f) |
+| A seam's **status** moved (format: `codebase-design`'s `SEAM-FORMAT.md`) | that seam doc's **Status** line (2f): set from the seam's **Check** per the lifecycle there (`introducing` → `migrating` once most callers go through it → `settled` once Check is empty). With seam checks enabled, run `seam_checks.command` and set the status from the check's baseline (`SEAM-FORMAT.md` § Runnable checks); never edit the check itself |
+| A **new module that clears the seam bar** | a new `docs/seams/<slug>.md` + its `index.md` line (2f); with seam checks enabled, its missing runnable check is deferred to `/update-architecture` |
 
 For each finding return: **What** (the thing introduced, citing file/mission), **Doc** (target file +
 section or topic), **Proposed delta** (the in-place edit: which entry it merges into or replaces, and the
