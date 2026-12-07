@@ -1,3 +1,9 @@
+## [5.4.0](https://github.com/ayoubben18/ab-method/compare/v5.3.0...v5.4.0) (2026-12-07)
+
+### ✨ Features
+
+* **seams:** opt-in runnable seam checks ([61ca303](https://github.com/ayoubben18/ab-method/commit/61ca303e166623b4a048cc85e1f8eba396d73182))
+
 ## [5.3.0](https://github.com/ayoubben18/ab-method/compare/v5.2.0...v5.3.0) (2026-12-03)
 
 ### ✨ Features
